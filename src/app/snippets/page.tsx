@@ -4,12 +4,12 @@ import { useState } from "react";
 import { snippets } from "@/data/snippets";
 import CodeBlock from "@/components/CodeBlock";
 
-const allLangs = ["All", ...Array.from(new Set(snippets.map((s) => s.language)))];
+const categories = ["Hooks", "Slices", "React Query", "Middleware"];
 
 export default function SnippetsPage() {
-  const [activeLang, setActiveLang] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("Hooks");
 
-  const filtered = activeLang === "All" ? snippets : snippets.filter((s) => s.language === activeLang);
+  const filtered = snippets.filter((s) => s.category === activeCategory);
 
   return (
     <main className="page-content">
@@ -19,14 +19,14 @@ export default function SnippetsPage() {
       </div>
 
       <div className="tag-filters">
-        {allLangs.map((lang) => (
+        {categories.map((cat) => (
           <button
-            key={lang}
-            className={`tag-filter ${activeLang === lang ? "active" : ""}`}
-            onClick={() => setActiveLang(lang)}
+            key={cat}
+            className={`tag-filter ${activeCategory === cat ? "active" : ""}`}
+            onClick={() => setActiveCategory(cat)}
             style={{ textTransform: "capitalize" }}
           >
-            {lang}
+            {cat}
           </button>
         ))}
       </div>

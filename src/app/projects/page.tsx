@@ -1,52 +1,55 @@
 import { projects } from "@/data/projects";
-import Link from "next/link";
 
 export const metadata = {
   title: "Projects",
-  description: "Real-world React & Next.js projects to build and learn from.",
+  description: "Real-world React & Next.js project ideas to build and learn from.",
 };
 
 export default function ProjectsPage() {
   return (
     <main className="page-content">
       <div className="section-title">
-        <h1>🚀 <span className="title-gradient">Projects</span></h1>
-        <p>Real-world React &amp; Next.js projects with GitHub links — build them, customize them, and put them in your portfolio.</p>
+        <h1>🚀 <span className="title-gradient">Project Ideas</span></h1>
+        <p>Explore these curated concepts mapping to real-world tech stacks and architecture requirements. Use these ideas to bolster your portfolio independently!</p>
       </div>
 
       <div className="grid-2">
         {projects.map((project) => (
-          <Link
-            href={`/projects/${project.slug}`}
+          <div
             key={project.slug}
             className="card"
-            style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}
+            style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}
           >
-            <div style={{ fontWeight: 700, fontSize: "1.05rem" }}>{project.title}</div>
-            <p className="line-clamp-2" style={{ fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.65, flex: 1 }}>
+            <div style={{ fontWeight: 800, fontSize: "1.2rem", color: "var(--text-primary)" }}>{project.title}</div>
+            
+            <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
               {project.description}
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
+
+            {project.features && (
+              <div style={{ marginTop: "0.5rem" }}>
+                <strong style={{ fontSize: "0.85rem", color: "var(--text-primary)" }}>Features:</strong>
+                <ul style={{ paddingLeft: "1.2rem", marginTop: "0.3rem", fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>
+                  {project.features.map(f => <li key={f}>{f}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {project.concepts && (
+              <div>
+                <strong style={{ fontSize: "0.85rem", color: "var(--text-primary)" }}>Key Concepts:</strong>
+                <ul style={{ paddingLeft: "1.2rem", marginTop: "0.3rem", fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>
+                  {project.concepts.map(c => <li key={c}>{c}</li>)}
+                </ul>
+              </div>
+            )}
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.5rem" }}>
               {project.tags?.map((t) => (
-                <span key={t} className="badge badge-green">{t}</span>
+                <span key={t} className="badge badge-indigo">{t}</span>
               ))}
             </div>
-            <div className="flex items-center gap-3" style={{ marginTop: "0.25rem" }}>
-              {project.githubUrl && (
-                <span style={{ fontSize: "0.78rem", color: "var(--accent)", display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                  </svg>
-                  GitHub
-                </span>
-              )}
-              {project.liveUrl && (
-                <span style={{ fontSize: "0.78rem", color: "var(--accent2)", display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                  🌐 Live Demo
-                </span>
-              )}
-            </div>
-          </Link>
+          </div>
         ))}
       </div>
     </main>

@@ -3,7 +3,9 @@ export interface Project {
   title: string;
   description: string;
   tags?: string[];
-  githubUrl?: string;
-  liveUrl?: string;
+  features?: string[];
+  concepts?: string[];
+  githubUrl?: string; // Optional if existing needed
+  liveUrl?: string;   // Optional if existing needed
   coverImage?: string;
 }

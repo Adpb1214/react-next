@@ -5,35 +5,35 @@ import Link from "next/link";
 const jobVacancies = [
   {
     id: 1,
-    title: "Senior React Developer - Remote",
-    company: "TechNova Solutions",
-    link: "https://www.linkedin.com/jobs", // Placeholder links
-    date: "Today",
-    tags: ["React", "TypeScript", "Redux"],
+    title: "Software Development Engineer (Frontend)",
+    company: "Indeed Hiring",
+    link: "https://in.indeed.com/viewjob?jk=b0fbf0a17f10818d&from=appshareandroid",
+    date: "Recently Added",
+    tags: ["React", "Frontend", "Engineering"],
   },
   {
     id: 2,
-    title: "Next.js Fullstack Engineer",
-    company: "Frontend Masters Inc.",
-    link: "https://www.linkedin.com/jobs",
-    date: "Yesterday",
-    tags: ["Next.js", "Node.js", "Tailwind"],
+    title: "React / Next.js Developer",
+    company: "Indeed Hiring",
+    link: "https://in.indeed.com/viewjob?jk=5e70204ddff42f5c&from=appshareandroid",
+    date: "Recently Added",
+    tags: ["Next.js", "React", "Web Developer"],
   },
   {
     id: 3,
-    title: "UI Engineer (Design Systems)",
-    company: "Creative Studio",
-    link: "https://www.linkedin.com/jobs",
-    date: "3 days ago",
-    tags: ["React", "CSS", "Figma"],
+    title: "UI Engineer / Web Developer",
+    company: "Indeed Hiring",
+    link: "https://in.indeed.com/viewjob?jk=ef3081c8ac9db6e9&from=appshareandroid",
+    date: "Recently Added",
+    tags: ["UI", "Web Development", "CSS"],
   },
   {
     id: 4,
-    title: "Frontend Architect",
-    company: "Global E-Commerce",
-    link: "https://www.linkedin.com/jobs",
-    date: "1 week ago",
-    tags: ["React", "React Query", "System Design"],
+    title: "Frontend React Engineer",
+    company: "Indeed Hiring",
+    link: "https://in.indeed.com/viewjob?jk=4586a1097617c7e0&from=appshareandroid",
+    date: "Recently Added",
+    tags: ["React", "JavaScript", "Software"],
   },
 ];
 
@@ -82,7 +82,16 @@ export default function JobsPage() {
         ))}
       </div>
 
-      <div style={{ textAlign: "center", marginTop: "3rem", color: "var(--text-muted)", fontSize: "0.9rem" }}>
+      <div style={{ marginTop: "3rem", padding: "1.5rem", backgroundColor: "var(--bg-secondary)", borderRadius: "var(--radius-md)", border: "1px solid var(--border)" }}>
+        <h3 style={{ fontSize: "1.1rem", marginBottom: "0.5rem" }}>Looking for more opportunities?</h3>
+        <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+          We actively suggest keeping an eye on top external portals for React and Next.js roles: 
+          <a href="https://remote.co" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", margin: "0 0.4rem" }}>Remote.co</a> for global remote work, and  
+          <a href="https://internshala.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", margin: "0 0.4rem" }}>Internshala</a> for starting internships in India.
+        </p>
+      </div>
+
+      <div style={{ textAlign: "center", marginTop: "2rem", color: "var(--text-muted)", fontSize: "0.9rem" }}>
         Want to post a job? <a href="mailto:contact@reactnexthub.com" style={{ color: "var(--accent)" }}>Contact us</a>
       </div>
     </main>

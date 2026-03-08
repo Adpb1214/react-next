@@ -13,10 +13,173 @@ export const topics: Topic[] = [
 
   {
     slug: "nextjs-data-fetching",
-    title: "Data Fetching",
+    title: "Data Fetching & React Query",
     description: "Master fetch with caching, ISR, dynamic segments, route handlers, and Tanstack Query with Next.js.",
     icon: "🌐",
     tags: ["Fetch", "ISR", "React Query"],
+    subTopics: [
+      {
+        title: "Setup Provider",
+        description: "Wraps your whole React app so that React Query can manage caching and API requests globally.",
+        codeLanguage: "jsx",
+        codeSnippet: `// 1. Install TanStack Query
+// npm install @tanstack/react-query
+
+// 2. Setup Query Client Provider (main.jsx or index.jsx)
+import React from "react"
+import ReactDOM from "react-dom/client"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import App from "./App"
+
+const queryClient = new QueryClient()
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <QueryClientProvider client={queryClient}>
+    <App />
+  </QueryClientProvider>
+)`
+      },
+      {
+        title: "READ (Fetch Items)",
+        description: "Using useQuery to fetch, cache, and manage loading state.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useQuery } from "@tanstack/react-query"
+
+const fetchUsers = async () => {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users")
+  return response.json()
+}
+
+export default function UsersList() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["users"],
+    queryFn: fetchUsers
+  })
+
+  if (isLoading) return <p>Loading...</p>
+  if (error) return <p>Error loading users</p>
+
+  return (
+    <div>
+      {data.map((user) => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  )
+}`
+      },
+      {
+        title: "CREATE (Add Item)",
+        description: "Using useMutation to POST data and automatically refresh cached queries on success.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+const createUser = async (newUser) => {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newUser)
+  })
+  return response.json()
+}
+
+export default function AddUser() {
+  const queryClient = useQueryClient()
+  const mutation = useMutation({
+    mutationFn: createUser,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["users"] })
+    }
+  })
+
+  const handleAddUser = () => {
+    mutation.mutate({ name: "Akash", email: "akash@gmail.com" })
+  }
+
+  return <button onClick={handleAddUser}>Add User</button>
+}`
+      },
+      {
+        title: "UPDATE Item",
+        description: "Using useMutation to PUT/PATCH external data.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+const updateUser = async (user) => {
+  const response = await fetch(\`https://jsonplaceholder.typicode.com/users/\${user.id}\`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user)
+  })
+  return response.json()
+}
+
+export default function UpdateUser() {
+  const queryClient = useQueryClient()
+  const mutation = useMutation({
+    mutationFn: updateUser,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["users"] })
+    }
+  })
+
+  const handleUpdate = () => {
+    mutation.mutate({ id: 1, name: "Akash Dutta" })
+  }
+
+  return <button onClick={handleUpdate}>Update User</button>
+}`
+      },
+      {
+        title: "DELETE Item",
+        description: "Using useMutation to DELETE external data and trigger a list refetch.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+const deleteUser = async (id) => {
+  await fetch(\`https://jsonplaceholder.typicode.com/users/\${id}\`, {
+    method: "DELETE"
+  })
+  return id
+}
+
+export default function DeleteUser() {
+  const queryClient = useQueryClient()
+  const mutation = useMutation({
+    mutationFn: deleteUser,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["users"] })
+    }
+  })
+
+  return <button onClick={() => mutation.mutate(1)}>Delete User</button>
+}`
+      },
+      {
+        title: "Architecture Flow",
+        description: "Understanding the flow of TanStack query caching.",
+        codeLanguage: "text",
+        codeSnippet: `User Action
+     │
+     ▼
+React Component
+     │
+     ▼
+TanStack Query Hook (useQuery / useMutation)
+     │
+     ▼
+API Request
+     │
+     ▼
+Server Response
+     │
+     ▼
+React Query Cache
+     │
+     ▼
+UI Automatically Updates`
+      }
+    ]
   },
   {
     slug: "form-validation",
@@ -101,19 +264,72 @@ export const useStore = create<StoreState>((set) => ({
         title: "Redux Toolkit",
         description: "The official, opinionated, batteries-included toolset for efficient Redux development.",
         youtubeVideoId: "jlj1BWQYtcA",
-        codeLanguage: "ts",
-        codeSnippet: `import { createSlice } from '@reduxjs/toolkit'
+        codeLanguage: "js",
+        codeSnippet: `// 1. Store Setup (store.js)
+import { configureStore } from "@reduxjs/toolkit"
+import usersReducer from "./usersSlice"
 
-export const counterSlice = createSlice({
-  name: 'counter',
-  initialState: { value: 0 },
+export const store = configureStore({
+  reducer: { users: usersReducer } // "users" will be the name of the state
+})
+
+// 2. Create Slice (usersSlice.js)
+import { createSlice } from "@reduxjs/toolkit"
+
+const initialState = { users: [] }
+
+const usersSlice = createSlice({
+  name: "users",
+  initialState,
   reducers: {
-    increment: state => { state.value += 1 }
+    // CREATE
+    addUser: (state, action) => {
+      state.users.push(action.payload)
+    },
+    // READ (Set)
+    setUsers: (state, action) => {
+      state.users = action.payload
+    },
+    // UPDATE
+    updateUser: (state, action) => {
+      const updatedUser = action.payload
+      const index = state.users.findIndex(user => user.id === updatedUser.id)
+      if (index !== -1) { state.users[index] = updatedUser }
+    },
+    // DELETE
+    deleteUser: (state, action) => {
+      state.users = state.users.filter(user => user.id !== action.payload)
+    }
   }
 })
 
-export const { increment } = counterSlice.actions
-export default counterSlice.reducer`
+export const { addUser, setUsers, updateUser, deleteUser } = usersSlice.actions
+export default usersSlice.reducer`
+      },
+      {
+        title: "Redux Usage (UI)",
+        description: "Dispatching actions and retrieving state from inside your React Components.",
+        codeLanguage: "jsx",
+        codeSnippet: `// Selecting users from redux store
+import { useSelector, useDispatch } from "react-redux"
+import { deleteUser } from "./usersSlice"
+
+export function UsersList() {
+  // useSelector reads data from Redux state (state.users.users)
+  const users = useSelector((state) => state.users.users)
+  const dispatch = useDispatch()
+
+  return (
+    <div>
+      {users.map((user) => (
+        <div key={user.id}>
+          <p>{user.name}</p>
+          <button onClick={() => dispatch(deleteUser(user.id))}>Delete</button>
+        </div>
+      ))}
+    </div>
+  )
+}`
       },
       {
         title: "Context API",
@@ -293,6 +509,97 @@ git commit -m "Merge and resolve conflicts"`
   //   icon: "🔒",
   //   tags: ["NextAuth", "JWT", "OAuth"],
   // },
+  {
+    slug: "middleware",
+    title: "Next.js Middleware",
+    description: "Middleware runs before a request reaches your page or API route. It is commonly used for Authentication, Redirects, Logging, and protecting routes.",
+    icon: "🚦",
+    tags: ["Middleware", "Auth", "Routing"],
+    subTopics: [
+      {
+        title: "Basic Middleware",
+        description: "This example logs every request and is placed in middleware.js at the root of the project.",
+        codeLanguage: "js",
+        codeSnippet: `// middleware.js
+import { NextResponse } from "next/server"
+
+// middleware function runs on every request
+export function middleware(request) {
+  // request.nextUrl contains information about the URL
+  console.log("User visited:", request.nextUrl.pathname)
+
+  // NextResponse.next() allows the request to continue
+  return NextResponse.next()
+}`
+      },
+      {
+        title: "Protected Routes (Auth)",
+        description: "This example blocks users and redirects them to login if they are not authenticated.",
+        codeLanguage: "js",
+        codeSnippet: `// middleware.js
+import { NextResponse } from "next/server"
+
+export function middleware(request) {
+  // get token from cookies
+  const token = request.cookies.get("token")
+
+  // if token does not exist
+  if (!token) {
+    // redirect user to login page
+    return NextResponse.redirect(new URL("/login", request.url))
+  }
+
+  // if token exists allow request
+  return NextResponse.next()
+}
+
+// matcher tells Next.js which routes use this middleware
+export const config = {
+  matcher: ["/dashboard/:path*"]
+}`
+      },
+      {
+        title: "Role Based Access",
+        description: "This example checks admin access before loading the next route.",
+        codeLanguage: "js",
+        codeSnippet: `import { NextResponse } from "next/server"
+
+export function middleware(request) {
+  // read user role from cookies
+  const role = request.cookies.get("role")
+
+  // if user is not admin
+  if (role !== "admin") {
+    // redirect to home page
+    return NextResponse.redirect(new URL("/", request.url))
+  }
+
+  return NextResponse.next()
+}`
+      },
+      {
+        title: "Architecture Flow",
+        description: "Execution flow demonstrating when Middleware is triggered.",
+        codeLanguage: "text",
+        codeSnippet: `Browser Request
+      │
+      ▼
+Next.js Server
+      │
+      ▼
+Middleware
+      │
+      ├ Check Authentication
+      ├ Check Permissions
+      ├ Modify Headers
+      └ Redirect if needed
+      ▼
+Next.js Page / API Route
+      ▼
+Response to User`
+      }
+    ]
+  },
   {
     slug: "performance",
     title: "Performance Optimization",

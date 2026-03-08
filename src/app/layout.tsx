@@ -33,6 +33,9 @@ export default function RootLayout({
                 {" "}+{" "}
                 <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>
               </p>
+              <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "var(--text-secondary)", fontStyle: "italic" }}>
+                More details will come soon across all pages! Stay tuned for updates.
+              </p>
             </footer>
           </div>
         </div>
