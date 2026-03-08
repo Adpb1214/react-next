@@ -28,7 +28,7 @@ export default function RootLayout({
             {children}
             <footer className="footer">
               <p>
-                Built with ❤️ for developers &nbsp;·&nbsp;{" "}
+                Built with ❤️ for you &nbsp;·&nbsp;{" "}
                 <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer">Next.js</a>
                 {" "}+{" "}
                 <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>

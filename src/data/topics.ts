@@ -4,10 +4,301 @@ export const topics: Topic[] = [
 
   {
     slug: "react-hooks",
-    title: "React Hooks",
-    description: "Deep dive into useState, useEffect, useRef, useMemo, useCallback, useContext and custom hooks.",
+    title: "React Hooks Masterclass",
+    description: "A complete guide to all 15 official React hooks (React 18/19), from useState to advanced concurrent rendering hooks.",
     icon: "🪝",
-    tags: ["useState", "useEffect", "Custom Hooks"],
+    tags: ["React 19", "Hooks", "Performance"],
+    subTopics: [
+      {
+        title: "Overview & Video",
+        description: "React hooks allow you to use state and other React features without writing a class. This masterclass covers every official hook with purpose and code examples. Watch the full coverage video below.",
+        youtubeVideoId: "2YsQgB0IUPY",
+        codeLanguage: "text",
+        codeSnippet: `React Hooks Cheat Sheet:
+------------------------
+Hook                  | Used For
+----------------------|-----------------------
+useState              | local state
+useEffect             | side effects
+useContext            | global state
+useRef                | DOM/mutable ref
+useMemo               | memoized value
+useCallback           | memoized function
+useReducer            | complex state logic
+useLayoutEffect       | pre-paint effects
+useId                 | unique accessibility IDs
+useTransition         | non-blocking updates
+useDeferredValue      | delayed value UI
+useImperativeHandle   | custom ref exposing
+useDebugValue         | custom hook labels
+useSyncExternalStore  | store subscriptions
+useInsertionEffect    | dynamic CSS insertion`
+      },
+      {
+        title: "1. useState",
+        description: "Used to manage component state. Perfect for counters, toggle switches, and form inputs.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={() => setCount(count + 1)}>Increase</button>
+    </div>
+  );
+}`
+      },
+      {
+        title: "2. useEffect",
+        description: "Handle side effects like API calls, subscriptions, and timers. Runs after the component renders.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useEffect, useState } from "react";
+
+export default function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data));
+  }, []); // Run once on mount
+
+  return <div>{users.length} users loaded</div>;
+}`
+      },
+      {
+        title: "3. useContext",
+        description: "Access global state without prop drilling. Subscribes a component to a Context provider.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { createContext, useContext } from "react";
+
+const ThemeContext = createContext("light");
+
+function Child() {
+  const theme = useContext(ThemeContext);
+  return <div>Theme: {theme}</div>;
+}
+
+export default function App() {
+  return (
+    <ThemeContext.Provider value="dark">
+      <Child />
+    </ThemeContext.Provider>
+  );
+}`
+      },
+      {
+        title: "4. useRef",
+        description: "Access DOM elements directly or store mutable values that don't trigger re-renders when changed.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useRef } from "react";
+
+export default function InputFocus() {
+  const inputRef = useRef(null);
+
+  const focusInput = () => {
+    inputRef.current.focus();
+  };
+
+  return (
+    <>
+      <input ref={inputRef} />
+      <button onClick={focusInput}>Focus</button>
+    </>
+  );
+}`
+      },
+      {
+        title: "5. useMemo",
+        description: "Memoize expensive calculations so they only run when specific dependencies change, improving performance.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useMemo } from "react";
+
+export default function Expensive({ number }) {
+  const squared = useMemo(() => {
+    console.log("Calculating...");
+    return number * number;
+  }, [number]);
+
+  return <p>{squared}</p>;
+}`
+      },
+      {
+        title: "6. useCallback",
+        description: "Memoize function references to prevent child components from re-rendering unnecessarily when functions are passed as props.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useCallback, useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    setCount(c => c + 1);
+  }, []);
+
+  return <button onClick={handleClick}>{count}</button>;
+}`
+      },
+      {
+        title: "7. useReducer",
+        description: "An alternative to useState for managing complex state logic with multiple sub-values or complex transitions.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useReducer } from "react";
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+}
+
+export default function Counter() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+
+  return (
+    <>
+      <p>{state.count}</p>
+      <button onClick={() => dispatch({ type: "increment" })}>Add</button>
+    </>
+  );
+}`
+      },
+      {
+        title: "8. useLayoutEffect",
+        description: "Identical to useEffect, but it fires synchronously after all DOM mutations. Use this to read layout from the DOM and synchronously re-render.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useLayoutEffect, useRef } from "react";
+
+export default function LayoutExample() {
+  const ref = useRef();
+
+  useLayoutEffect(() => {
+    console.log(ref.current.getBoundingClientRect());
+  });
+
+  return <div ref={ref}>Measure me</div>;
+}`
+      },
+      {
+        title: "9. useId",
+        description: "Used for generating unique IDs that are stable across server and client, primarily for accessibility attributes.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useId } from "react";
+
+export default function Form() {
+  const id = useId();
+
+  return (
+    <>
+      <label htmlFor={id}>Name</label>
+      <input id={id} />
+    </>
+  );
+}`
+      },
+      {
+        title: "10. useTransition",
+        description: "Mark state updates as non-urgent transitions. Other updates like typing will interrupt them to keep the UI responsive.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useTransition } from "react";
+
+export default function Example() {
+  const [isPending, startTransition] = useTransition();
+
+  const handleClick = () => {
+    startTransition(() => {
+      // Slow update logic
+    });
+  };
+
+  return <button onClick={handleClick} disabled={isPending}>Start</button>;
+}`
+      },
+      {
+        title: "11. useDeferredValue",
+        description: "Allows you to defer re-rendering a non-urgent part of the tree until other parts have finished updating.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useDeferredValue, useState } from "react";
+
+export default function Search() {
+  const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
+
+  return (
+    <>
+      <input onChange={e => setQuery(e.target.value)} />
+      <p>Searching: {deferredQuery}</p>
+    </>
+  );
+}`
+      },
+      {
+        title: "12. useImperativeHandle",
+        description: "Customizes the instance value that is exposed to parent components when using ref.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useRef, useImperativeHandle, forwardRef } from "react";
+
+const Child = forwardRef((props, ref) => {
+  useImperativeHandle(ref, () => ({
+    sayHello() {
+      alert("Hello!");
+    }
+  }));
+
+  return <div>Child Component</div>;
+});
+
+export default function App() {
+  const ref = useRef();
+
+  return (
+    <>
+      <Child ref={ref} />
+      <button onClick={() => ref.current.sayHello()}>Call Child</button>
+    </>
+  );
+}`
+      },
+      {
+        title: "13. useDebugValue",
+        description: "Displays a label for custom hooks in React DevTools.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useDebugValue } from "react";
+
+function useCustomHook(value) {
+  useDebugValue(value ? "Active" : "Inactive");
+  return value;
+}`
+      },
+      {
+        title: "14. useSyncExternalStore",
+        description: "Recommended for reading and subscribing to data from external data sources (like Redux or a global variable).",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useSyncExternalStore } from "react";
+
+// Example pattern:
+// const state = useSyncExternalStore(store.subscribe, store.getSnapshot);`
+      },
+      {
+        title: "15. useInsertionEffect",
+        description: "For CSS-in-JS library authors to inject styles before any layout effects fire.",
+        codeLanguage: "jsx",
+        codeSnippet: `import { useInsertionEffect } from "react";
+
+export function StyleHook() {
+  useInsertionEffect(() => {
+    // Insert <style> tags here
+  }, []);
+  
+  return null;
+}`
+      }
+    ]
   },
 
 
