@@ -1,0 +1,68 @@
+import { Blog } from "@/types/blog";
+
+export const blogs: Blog[] = [
+  {
+    id: "b1",
+    title: "React Server Components – What, Why, and How",
+    excerpt: "Understand how RSCs render on the server, what makes them different from Client Components, and when to use each.",
+    url: "https://react.dev/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023",
+    publishedAt: "2023-03-22",
+    tags: ["React", "RSC"],
+  },
+  {
+    id: "b2",
+    title: "Understanding Closures in JavaScript",
+    excerpt: "Kent C. Dodds breaks down closures with practical examples — one of the most important JS concepts to master.",
+    url: "https://kentcdodds.com/blog/javascript-to-know-for-react",
+    publishedAt: "2020-05-12",
+    tags: ["JavaScript", "Fundamentals"],
+  },
+  {
+    id: "b3",
+    title: "CSS for JavaScript Developers",
+    excerpt: "Josh Comeau's comprehensive course notes — flex, grid, animations, and modern CSS you actually need to know.",
+    url: "https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/",
+    publishedAt: "2022-08-01",
+    tags: ["CSS", "Flexbox"],
+  },
+  {
+    id: "b4",
+    title: "A Complete Guide to useEffect",
+    excerpt: "Dan Abramov's definitive guide to useEffect — dependency arrays, cleanup, race conditions, and mental model.",
+    url: "https://overreacted.io/a-complete-guide-to-useeffect/",
+    publishedAt: "2019-03-31",
+    tags: ["React", "Hooks"],
+  },
+  {
+    id: "b5",
+    title: "Next.js App Router Migration Guide",
+    excerpt: "Official Next.js guide to upgrade from Pages Router to App Router — incrementally, without breaking changes.",
+    url: "https://nextjs.org/docs/app/building-your-application/upgrading/app-router-migration",
+    publishedAt: "2023-05-10",
+    tags: ["Next.js", "App Router"],
+  },
+  {
+    id: "b6",
+    title: "TypeScript Tips & Tricks You Didn't Know",
+    excerpt: "Matt Pocock shares 10 TypeScript tricks that will change how you write types — from utility types to satisfies.",
+    url: "https://www.totaltypescript.com/tips",
+    publishedAt: "2022-12-15",
+    tags: ["TypeScript", "Advanced"],
+  },
+  {
+    id: "b7",
+    title: "The Art of Readable Code in React",
+    excerpt: "How to write React components that your future self (and teammates) will actually understand and maintain.",
+    url: "https://kentcdodds.com/blog/avoid-nesting-when-youre-testing",
+    publishedAt: "2021-09-30",
+    tags: ["React", "Best Practices"],
+  },
+  {
+    id: "b8",
+    title: "Web Performance 101: Core Web Vitals",
+    excerpt: "What LCP, CLS, and FID mean, how to measure them in Next.js, and actionable steps to improve your scores.",
+    url: "https://web.dev/vitals/",
+    publishedAt: "2023-01-20",
+    tags: ["Performance", "Web Vitals"],
+  },
+];
